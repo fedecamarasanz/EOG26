@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-900 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura Organizativa FEDECÁMARAS (Estatutos 2026)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            900: '#0B192C',
+                            800: '#1E3E62',
+                            700: '#005B94',
+                            500: '#008DDA',
+                            accent: '#D4AF37', // Dorado corporativo
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col font-sans antialiased bg-slate-900 text-slate-100 selection:bg-brand-accent selection:text-slate-900">
+
+    <!-- Header / Navbar -->
+    <header class="border-b border-slate-800 bg-brand-900/80 backdrop-blur sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-4">
+                <!-- Logo Fedecámaras Anzoátegui -->
+                <img src="FANZ-Insignia.jpg" alt="Fedecámaras Anzoátegui Logo" class="w-12 h-12 rounded-full border border-slate-700 shadow-md object-cover" />
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-white">FEDECÁMARAS ANZOÁTEGUI</h1>
+                    <p class="text-xs text-slate-400">Estructura Organizativa y Gobernanza (Estatutos Reforma Julio 2026)</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 text-xs text-slate-400 bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Interactivo: Haz clic en cualquier nodo para ver detalles</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Interactive Diagram Layout (Bento Grid Style) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- 1. Organización Superior (Máxima Autoridad) -->
+            <div class="lg:col-span-12 bg-slate-800/40 border border-slate-700/60 rounded-xl p-5 backdrop-blur-sm">
+                <div class="flex items-center justify-between mb-4 border-b border-slate-700/50 pb-2">
+                    <h2 class="text-sm font-semibold text-brand-accent uppercase tracking-wider flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                        1. Organización Superior (Máxima Autoridad)
+                    </h2>
+                    <span class="text-xs text-slate-500">Nivel Decisionacional Supremo</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Card: Asamblea -->
+                    <div onclick="openModal('asamblea')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-slate-700 hover:border-brand-accent/50 rounded-lg p-4 transition-all duration-200 transform hover:-translate-y-1 shadow-md hover:shadow-brand-accent/5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-white group-hover:text-brand-accent transition-colors">Asamblea</h3>
+                            <span class="bg-brand-700/30 text-brand-500 text-[10px] px-2 py-0.5 rounded border border-brand-500/30">Órgano Supremo</span>
+                        </div>
+                        <p class="text-xs text-slate-400 line-clamp-2">Órgano supremo de deliberación y decisión final de la institución.</p>
+                    </div>
+
+                    <!-- Card: Consejo Nacional -->
+                    <div onclick="openModal('consejo_nacional')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-slate-700 hover:border-brand-accent/50 rounded-lg p-4 transition-all duration-200 transform hover:-translate-y-1 shadow-md hover:shadow-brand-accent/5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-white group-hover:text-brand-accent transition-colors">Consejo Nacional</h3>
+                            <span class="bg-slate-700 text-slate-300 text-[10px] px-2 py-0.5 rounded">Dirección y Control</span>
+                        </div>
+                        <p class="text-xs text-slate-400 line-clamp-2">Órgano de dirección, control institucional y consulta permanente.</p>
+                    </div>
+
+                    <!-- Card: Directorio -->
+                    <div onclick="openModal('directorio')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-slate-700 hover:border-brand-accent/50 rounded-lg p-4 transition-all duration-200 transform hover:-translate-y-1 shadow-md hover:shadow-brand-accent/5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-white group-hover:text-brand-accent transition-colors">Directorio</h3>
+                            <span class="bg-slate-700 text-slate-300 text-[10px] px-2 py-0.5 rounded">Ejecución Mensual</span>
+                        </div>
+                        <p class="text-xs text-slate-400 line-clamp-2">Ejecuta políticas institucionales y toma decisiones en reuniones mensuales.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flow Arrow Indicator -->
+            <div class="lg:col-span-12 flex justify-center -my-3 z-10">
+                <div class="bg-slate-800 border border-slate-700 rounded-full p-1.5 text-slate-400">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                </div>
+            </div>
+
+            <!-- 2. Organización Directiva (Gestión Ejecutiva) -->
+            <div class="lg:col-span-7 bg-slate-800/40 border border-slate-700/60 rounded-xl p-5 backdrop-blur-sm">
+                <div class="flex items-center justify-between mb-4 border-b border-slate-700/50 pb-2">
+                    <h2 class="text-sm font-semibold text-brand-500 uppercase tracking-wider flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m3 0h1m-1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        2. Organización Directiva
+                    </h2>
+                    <span class="text-xs text-slate-500">Gestión Ejecutiva</span>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Presidencia -->
+                    <div onclick="openModal('presidencia')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-slate-700 hover:border-brand-500/50 rounded-lg p-3.5 transition-all flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-white group-hover:text-brand-500 transition-colors text-sm">Presidencia</h3>
+                            <p class="text-xs text-slate-400">Representación legal y liderazgo político institucional.</p>
+                        </div>
+                        <svg class="w-4 h-4 text-slate-500 group-hover:text-brand-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+
+                    <!-- Comité Directivo -->
+                    <div onclick="openModal('comite_directivo')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-slate-700 hover:border-brand-500/50 rounded-lg p-3.5 transition-all flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-white group-hover:text-brand-500 transition-colors text-sm">Comité Directivo</h3>
+                            <p class="text-xs text-slate-400">Planificación estratégica y decisiones ejecutivas inmediatas.</p>
+                        </div>
+                        <svg class="w-4 h-4 text-slate-500 group-hover:text-brand-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+
+                    <!-- Comité Ejecutivo -->
+                    <div onclick="openModal('comite_ejecutivo')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-brand-500/40 bg-brand-900/20 hover:bg-slate-700/80 rounded-lg p-3.5 transition-all flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bold text-white group-hover:text-brand-500 transition-colors text-sm">Comité Ejecutivo</h3>
+                                <span class="bg-brand-500/20 text-brand-500 text-[10px] px-2 py-0.2 rounded border border-brand-500/30">Periodo 2026-2027</span>
+                            </div>
+                            <p class="text-xs text-slate-400">Coordinación operativa sectorial y vinculación directa con regiones.</p>
+                        </div>
+                        <svg class="w-4 h-4 text-slate-500 group-hover:text-brand-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Organización Asesora (Consulta y Apoyo) -->
+            <div class="lg:col-span-5 bg-slate-800/40 border border-slate-700/60 rounded-xl p-5 backdrop-blur-sm">
+                <div class="flex items-center justify-between mb-4 border-b border-slate-700/50 pb-2">
+                    <h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        3. Organización Asesora
+                    </h2>
+                    <span class="text-xs text-slate-500">Consulta y Guía</span>
+                </div>
+
+                <div class="space-y-3">
+                    <div onclick="openModal('consejo_expresidentes')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-lg p-3 transition-all">
+                        <h3 class="font-bold text-white group-hover:text-brand-accent transition-colors text-xs">Consejo de Expresidentes</h3>
+                        <p class="text-[11px] text-slate-400">Consulta permanente y memoria histórica de la federación.</p>
+                    </div>
+
+                    <div onclick="openModal('consejo_participativo')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-lg p-3 transition-all">
+                        <h3 class="font-bold text-white group-hover:text-brand-accent transition-colors text-xs">Consejo Participativo Empresarial</h3>
+                        <p class="text-[11px] text-slate-400">Espacio de diálogo intersectorial y consulta de entorno.</p>
+                    </div>
+
+                    <div onclick="openModal('consejeros')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-lg p-3 transition-all">
+                        <h3 class="font-bold text-white group-hover:text-brand-accent transition-colors text-xs">Consejeros Específicos</h3>
+                        <p class="text-[11px] text-slate-400">Asesores designados por méritos especiales o trayectoria.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flow Connection Highlight Box -->
+            <div class="lg:col-span-12 bg-gradient-to-r from-brand-900 via-slate-800 to-brand-900 border border-brand-500/30 rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 bg-brand-500/20 text-brand-500 rounded-lg shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                    </div>
+                    <div>
+                        <span class="font-semibold text-white block">Flujo de Toma de Decisiones e Integración Regional</span>
+                        <span class="text-slate-400">Las regiones envían sus requerimientos a través de sus Directores Regionales en el Directorio y sus 3 representantes asignados en el Comité Ejecutivo.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Cámaras Regionales -->
+            <div class="lg:col-span-7 bg-slate-800/40 border border-slate-700/60 rounded-xl p-5 backdrop-blur-sm">
+                <div class="flex items-center justify-between mb-4 border-b border-slate-700/50 pb-2">
+                    <h2 class="text-sm font-semibold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        4. Cámaras Regionales (FEDECÁMARAS Estadales)
+                    </h2>
+                    <span class="text-xs text-emerald-500/80 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">Base Territorial</span>
+                </div>
+
+                <div onclick="openModal('camaras_regionales')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-slate-700 hover:border-emerald-500/50 rounded-lg p-4 transition-all">
+                    <p class="text-xs text-slate-300 mb-3">Estructuras clave para la presencia territorial y descentralización del gremio empresarial.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-center text-xs">
+                        <div class="bg-slate-900/60 p-2 rounded border border-slate-700/50">
+                            <span class="block font-semibold text-slate-200">Autonomía</span>
+                            <span class="text-[10px] text-slate-400">Personalidad Jurídica</span>
+                        </div>
+                        <div class="bg-slate-900/60 p-2 rounded border border-slate-700/50">
+                            <span class="block font-semibold text-slate-200">Sujeción</span>
+                            <span class="text-[10px] text-slate-400">Lineamientos Nacionales</span>
+                        </div>
+                        <div class="bg-slate-900/60 p-2 rounded border border-slate-700/50">
+                            <span class="block font-semibold text-slate-200">Representación</span>
+                            <span class="text-[10px] text-slate-400">3 Rep. en C. Ejecutivo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Comisiones Nacionales de Control -->
+            <div class="lg:col-span-5 bg-slate-800/40 border border-slate-700/60 rounded-xl p-5 backdrop-blur-sm">
+                <div class="flex items-center justify-between mb-4 border-b border-slate-700/50 pb-2">
+                    <h2 class="text-sm font-semibold text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        5. Comisiones Nacionales de Control
+                    </h2>
+                    <span class="text-xs text-slate-500">Garantía Estatutaria</span>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div onclick="openModal('mediacion')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-slate-700 hover:border-amber-500/50 rounded-lg p-2.5 transition-all flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-200 group-hover:text-amber-400">Comisión de Mediación</span>
+                        <span class="text-[10px] text-amber-400/80 bg-amber-400/10 px-2 py-0.5 rounded">Arbitraje y Conciliación</span>
+                    </div>
+
+                    <div onclick="openModal('electoral')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-slate-700 hover:border-amber-500/50 rounded-lg p-2.5 transition-all flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-200 group-hover:text-amber-400">Comisión Electoral Nacional</span>
+                        <span class="text-[10px] text-slate-400">Procesos de Elección</span>
+                    </div>
+
+                    <div onclick="openModal('tecnicas')" class="group cursor-pointer bg-slate-800 hover:bg-slate-700/80 border border-slate-700 hover:border-amber-500/50 rounded-lg p-2.5 transition-all flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-200 group-hover:text-amber-400">Comisiones Técnicas</span>
+                        <span class="text-[10px] text-slate-400">Análisis de Coyuntura</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal para Detalles -->
+    <div id="detailModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl max-w-xl w-full p-6 shadow-2xl transform scale-95 transition-transform duration-300" id="modalContainer">
+            
+            <!-- Modal Header -->
+            <div class="flex justify-between items-start mb-4 border-b border-slate-700 pb-3">
+                <div>
+                    <span id="modalCategory" class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-brand-500/20 text-brand-500 border border-brand-500/30">
+                        Categoría
+                    </span>
+                    <h3 id="modalTitle" class="text-xl font-bold text-white mt-1">Título del Órgano</h3>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-700 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="space-y-4 text-sm text-slate-300" id="modalBody">
+                <!-- Inyectado vía JavaScript -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="mt-6 pt-3 border-t border-slate-700/60 flex justify-end">
+                <button onclick="closeModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs font-semibold transition-colors">
+                    Cerrar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript para Interactividad y Datos -->
+    <script>
+        const nodeData = {
+            asamblea: {
+                category: "1. Organización Superior",
+                title: "Asamblea Nacional",
+                content: `
+                    <p class="mb-2">Es el <strong>órgano supremo de deliberación y decisión</strong> de FEDECÁMARAS. Representa la máxima voluntad de las cámaras y asociaciones afiliadas de todo el país.</p>
+                    <h4 class="font-semibold text-white mt-3 mb-1">Funciones Clave:</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-xs text-slate-300">
+                        <li>Aprobación o modificación de los estatutos sociales.</li>
+                        <li>Elección de la Directiva Nacional y aprobación de memorias y cuentas.</li>
+                        <li>Fijación de las líneas estratégicas del sector empresarial venezolano.</li>
+                    </ul>
+                `
+            },
+            consejo_nacional: {
+                category: "1. Organización Superior",
+                title: "Consejo Nacional",
+                content: `
+                    <p class="mb-2">Funciona como el <strong>órgano de dirección, control institucional y consulta permanente</strong> entre las Asambleas Anuales.</p>
+                    <h4 class="font-semibold text-white mt-3 mb-1">Integración y Rol:</h4>
+                    <p class="text-xs text-slate-300">Conformado por representantes de los sectores productivos y regionales. Se encarga de velar por el cumplimiento de los mandatos de la Asamblea y supervisar la marcha general de la institución.</p>
+                `
+            },
+            directorio: {
+                category: "1. Organización Superior",
+                title: "Directorio Nacional",
+                content: `
+                    <p class="mb-2">Órgano encargado de <strong>ejecutar las políticas institucionales y tomar decisiones en reuniones mensuales</strong> de trabajo.</p>
+                    <h4 class="font-semibold text-white mt-3 mb-1">Estructura:</h4>
+                    <p class="text-xs text-slate-300">Está presidido por el Presidente de FEDECÁMARAS e integrado por los miembros directivos y los Directores Regionales (quienes llevan la voz territorial de las cámaras estadales).</p>
+                `
+            },
+            presidencia: {
+                category: "2. Organización Directiva",
+                title: "Presidencia",
+                content: `
+                    <p class="mb-2">Ejerce la <strong>representación legal y el liderazgo político</strong> de la federación ante organismos nacionales e internacionales.</p>
+                    <h4 class="font-semibold text-white mt-3 mb-1">Atribuciones Principales:</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-xs text-slate-300">
+                        <li>Dirigir la estrategia política e institucional del gremio empresarial.</li>
+                        <li>Vocero principal del sector privado venezolano.</li>
+                        <li>Presidir las sesiones de la Asamblea, el Consejo Nacional y el Directorio.</li>
+                    </ul>
+                `
+            },
+            comite_directivo: {
+                category: "2. Organización Directiva",
+                title: "Comité Directivo",
+                content: `
+                    <p class="mb-2">Órgano enfocado en la <strong>planificación estratégica y la toma de decisiones ejecutivas de carácter inmediato</strong>.</p>
+                    <p class="text-xs text-slate-300">Garantiza la agilidad operativa de la institución en temas coyunturales y prepara las propuestas que serán sometidas a discusión en el Directorio o Consejo Nacional.</p>
+                `
+            },
+            comite_ejecutivo: {
+                category: "2. Organización Directiva",
+                title: "Comité Ejecutivo (Período 2026-2027)",
+                content: `
+                    <p class="mb-2">Órgano de <strong>coordinación operativa sectorial y regional</strong> para el período 2026-2027.</p>
+                    <h4 class="font-semibold text-white mt-3 mb-1">Características de Gobernanza:</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-xs text-slate-300">
+                        <li>Asegura la operatividad diaria de los proyectos federativos.</li>
+                        <li>Cuenta con la participación explícita de <strong>3 representantes de las regiones</strong> elegidos de acuerdo con los estatutos para asegurar el enfoque descentralizado.</li>
+                    </ul>
+                `
+            },
+            consejo_expresidentes: {
+                category: "3. Organización Asesora",
+                title: "Consejo de Expresidentes",
+                content: `
+                    <p class="mb-2">Órgano permanente de <strong>consulta y guía histórica</strong> institucional.</p>
+                    <p class="text-xs text-slate-300">Integrado por quienes han ocupado la presidencia de la federación. Brinda consejo institucional, evalúa riesgos de largo plazo y preserva los principios fundacionales del gremio.</p>
+                `
+            },
+            consejo_participativo: {
+                category: "3. Organización Asesora",
+                title: "Consejo Participativo Empresarial",
+                content: `
+                    <p class="mb-2">Espacio de <strong>consulta intersectorial</strong> que agrupa las voces de diversos sectores productivos.</p>
+                    <p class="text-xs text-slate-300">Permite evaluar el impacto económico regional y sectorial de las medidas gubernamentales, así como proponer políticas públicas de desarrollo.</p>
+                `
+            },
+            consejeros: {
+                category: "3. Organización Asesora",
+                title: "Consejeros Designados",
+                content: `
+                    <p class="mb-2">Asesores específicos nombrados formalmente en función de su <strong>reconocida trayectoria y mérito profesional</strong>.</p>
+                    <p class="text-xs text-slate-300">Prestan apoyo técnico y estratégico en áreas clave como economía, derecho corporativo, comercio internacional y energía.</p>
+                `
+            },
+            camaras_regionales: {
+                category: "4. Cámaras Regionales",
+                title: "FEDECÁMARAS Estadales y Cámaras Regionales",
+                content: `
+                    <p class="mb-3">Estructuras territoriales descentralizadas que impulsan la actividad empresarial en cada estado del país.</p>
+                    <div class="space-y-2 text-xs">
+                        <div class="p-2 bg-slate-900/60 rounded border border-slate-700">
+                            <strong class="text-emerald-400">Autonomía Funcional:</strong> Poseen personalidad jurídica propia y autonomía para su gestión administrativa diaria.
+                        </div>
+                        <div class="p-2 bg-slate-900/60 rounded border border-slate-700">
+                            <strong class="text-emerald-400">Sujeción Estatutaria:</strong> Están supeditadas a las directrices políticas nacionales de FEDECÁMARAS y requieren autorización previa para disponer de sus bienes asignados.
+                        </div>
+                        <div class="p-2 bg-slate-900/60 rounded border border-slate-700">
+                            <strong class="text-emerald-400">Representación Nacional:</strong> Tienen voz y voto a través de sus Directores Regionales en el Directorio Nacional, y cuentan con 3 representantes estadales en el Comité Ejecutivo.
+                        </div>
+                    </div>
+                `
+            },
+            mediacion: {
+                category: "5. Comisiones Nacionales",
+                title: "Comisión de Mediación",
+                content: `
+                    <p class="mb-2">Órgano de control con <strong>jurisdicción exclusiva para dirimir controversias internas</strong> entre cámaras afiliados o directivos.</p>
+                    <h4 class="font-semibold text-white mt-3 mb-1">Procedimiento Estatutario:</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-xs text-slate-300">
+                        <li>Resuelve conflictos por vías de conciliación o arbitraje de derecho.</li>
+                        <li>Sede establecida en la ciudad de Caracas.</li>
+                        <li>Establece un plazo estricto de <strong>90 días hábiles</strong> de agotamiento de la vía interna antes de poder acudir a los tribunales ordinarios.</li>
+                    </ul>
+                `
+            },
+            electoral: {
+                category: "5. Comisiones Nacionales",
+                title: "Comisión Electoral Nacional",
+                content: `
+                    <p class="mb-2">Garante de la transparencia democratica en la renovación de autoridades institucionales.</p>
+                    <h4 class="font-semibold text-white mt-3 mb-1">Competencias:</h4>
+                    <p class="text-xs text-slate-300">Organiza y coordina los procesos electorales de la junta directiva nacional y ofrece asesoría y supervisión técnica a las comisiones electorales de las cámaras regionales.</p>
+                `
+            },
+            tecnicas: {
+                category: "5. Comisiones Nacionales",
+                title: "Comisiones Técnicas de Análisis",
+                content: `
+                    <p class="mb-2">Mesas especializadas de trabajo para el <strong>análisis de coyuntura y elaboración de propuestas país</strong>.</p>
+                    <p class="text-xs text-slate-300">Coordinadas directamente por la <strong>Primera y Segunda Vicepresidencias</strong> de FEDECÁMARAS. Generan informes técnicos en materia fiscal, laboral, servicios públicos e infraestructura.</p>
+                `
+            }
+        };
+
+        function openModal(key) {
+            const data = nodeData[key];
+            if (!data) return;
+
+            document.getElementById('modalCategory').innerText = data.category;
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalBody').innerHTML = data.content;
+
+            const modal = document.getElementById('detailModal');
+            const container = document.getElementById('modalContainer');
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                container.classList.remove('scale-95');
+                container.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detailModal');
+            const container = document.getElementById('modalContainer');
+
+            modal.classList.add('opacity-0');
+            container.classList.remove('scale-100');
+            container.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
